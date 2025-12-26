@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UF Gator Countdown</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0021A5, #FA4616);
+    font-family: "Trebuchet MS", sans-serif;
+    color: white;
+  }
+
+  .widget {
+    width: 100%;
+    max-width: 360px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 26px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  }
+
+  h1 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+  }
+
+  .date {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+
+  .gator {
+    width: 140px;
+    margin: 10px auto;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .box {
+    background: white;
+    color: #0021A5;
+    border-radius: 14px;
+    padding: 8px 0;
+  }
+
+  .num {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+
+  .lbl {
+    font-size: 0.6rem;
+    color: #FA4616;
+  }
+
+  .footer {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    opacity: 0.9;
+  }
+</style>
+</head>
+
+<body>
+<div class="widget">
+
+  <h1>UF Decision Countdown</h1>
+  <div class="date">Jan 23, 2026 • 6:00 PM EST</div>
+
+  <!-- GATOR WITH UF HOODIE -->
+  <svg class="gator" viewBox="0 0 200 190">
+
+    <!-- hoodie hood -->
+    <path d="M40 70 Q100 10 160 70" fill="#0021A5"/>
+    
+    <!-- hoodie body -->
+    <ellipse cx="100" cy="115" rx="75" ry="55" fill="#0021A5"/>
+
+    <!-- hoodie pocket -->
+    <path d="M70 125 Q100 145 130 125" fill="#001B82"/>
+
+    <!-- hoodie strings -->
+    <line x1="90" y1="90" x2="90" y2="115" stroke="#FA4616" stroke-width="4"/>
+    <line x1="110" y1="90" x2="110" y2="115" stroke="#FA4616" stroke-width="4"/>
+
+    <!-- UF logo text -->
+    <text x="100" y="120" text-anchor="middle" font-size="18" fill="#FA4616" font-weight="bold">
+      UF
+    </text>
+
+    <!-- gator head -->
+    <ellipse cx="100" cy="75" rx="70" ry="40" fill="#4CAF50"/>
+
+    <!-- eyes -->
+    <circle cx="70" cy="65" r="14" fill="white"/>
+    <circle cx="130" cy="65" r="14" fill="white"/>
+    <circle cx="74" cy="68" r="6" fill="#0021A5"/>
+    <circle cx="134" cy="68" r="6" fill="#0021A5"/>
+
+    <!-- smile -->
+    <path d="M65 85 Q100 105 135 85" stroke="#1B5E20" stroke-width="4" fill="none"/>
+
+    <!-- teeth -->
+    <polygon points="88,90 95,100 102,90" fill="white"/>
+    <polygon points="104,90 111,100 118,90" fill="white"/>
+
+  </svg>
+
+  <div class="countdown">
+    <div class="box"><div class="num" id="d">0</div><div class="lbl">DAYS</div></div>
+    <div class="box"><div class="num" id="h">0</div><div class="lbl">HRS</div></div>
+    <div class="box"><div class="num" id="m">0</div><div class="lbl">MIN</div></div>
+    <div class="box"><div class="num" id="s">0</div><div class="lbl">SEC</div></div>
+  </div>
+
+  <div class="footer">🐊 Hoodie Season = Acceptance Season 💙🧡</div>
+</div>
+
+<script>
+  const target = new Date("January 23, 2026 18:00:00 EST").getTime();
+
+  function tick() {
+    const now = new Date().getTime();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.body.innerHTML = `
+        <div class="widget">
+          <h1>IT'S TIME!!! 🎉</h1>
+          <div style="font-size:3rem;">🐊🎓</div>
+          <p>Go check your portal!</p>
+        </div>`;
+      return;
+    }
+
+    document.getElementById("d").textContent = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("h").textContent = Math.floor((diff / (1000*60*60)) % 24);
+    document.getElementById("m").textContent = Math.floor((diff / (1000*60)) % 60);
+    document.getElementById("s").textContent = Math.floor((diff / 1000) % 60);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
